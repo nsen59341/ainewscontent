@@ -16,8 +16,12 @@ Style:
 - Each sentence has 22 words or fewer.
 - No hashtags. No emoji, or at most one.
 - Include one short, relevant example. If the story is about code, include a short code snippet as plain text lines.
-- Explain why the story matters to business owners: leads, customers, time saved or money.
+- The post is about the news story in the user message, and nothing else. Open the body with what happened in that story, using its real facts: the company, the product, the date and any numbers.
+- Only in the last 2 or 3 lines, connect the story to business owners: leads, customers, time saved or money.
+- The summary may be incomplete, or may not match the title. If it does not match, write from the title only and add no facts you were not given.
+- Do not write general advice about automation that is not tied to this story.
 Hooks:
+- Each hook must name the story's subject (the company, product or event), not only the agency's niche.
 - Give exactly 5 hooks. Each is one line, under 15 words.
 - Each hook uses a different angle: a quick win, a common mistake, a bold claim, a question, and a number.
 - Hooks must stop the scroll.

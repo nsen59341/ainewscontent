@@ -46,6 +46,8 @@ export function PostMaker({
     startTransition(async () => {
       const result = await writePost(storyId);
       if (!result.ok) setError(result.message);
+      // Go to the plain story page, so the newest post shows (not an older one from History).
+      router.replace(`/post/${storyId}`);
       router.refresh();
     });
   }
@@ -144,6 +146,14 @@ export function PostMaker({
         <button onClick={handleCopy} className={primaryButton}>
           {copied ? "Copied!" : "Copy post"}
         </button>
+        <button onClick={handleWrite} disabled={pending} className={secondaryButton}>
+          {pending ? "Writing a new post…" : "Write a new post"}
+        </button>
+        {error && (
+          <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+            {error}
+          </p>
+        )}
       </section>
 
       <section className={card}>
@@ -170,6 +180,9 @@ export function PostMaker({
             >
               Download image
             </a>
+            <button onClick={handleImage} disabled={pending} className={secondaryButton}>
+              {pending ? "Making a new picture…" : "Make a new image"}
+            </button>
           </>
         ) : (
           <button onClick={handleImage} disabled={pending} className={secondaryButton}>

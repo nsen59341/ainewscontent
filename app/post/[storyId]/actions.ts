@@ -97,13 +97,13 @@ export async function makeImage(
 
   const { data: post } = await supabase
     .from("posts")
-    .select("id, story_title")
+    .select("id, story_title, body")
     .eq("id", postId)
     .single();
   if (!post) return { ok: false, message: "We couldn't make the image. Try again." };
 
   try {
-    const picture = await makePostImage(post.story_title);
+    const picture = await makePostImage(post.story_title, post.body);
     const path = `${user.id}/${postId}.png`;
 
     const uploaded = await supabase.storage
