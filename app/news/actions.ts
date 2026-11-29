@@ -24,7 +24,14 @@ export async function refreshNews(): Promise<{ ok: boolean }> {
     if (saved.error) throw saved.error;
 
     // Remove stories from older refreshes, so only the new top 10 stay.
-    const cleaned = await admin.from("stories").delete().lt("fetched_at", now);
+    // Stories that a post was written from are kept, because posts link to them.
+    const posted = await admin.from("posts").select("story_id");
+    if (posted.error) throw posted.error;
+    const postedIds = (posted.data ?? []).map((p) => `"${p.story_id}"`);
+
+    let old = admin.from("stories").delete().lt("fetched_at", now);
+    if (postedIds.length > 0) old = old.not("id", "in", `(${postedIds.join(",")})`);
+    const cleaned = await old;
     if (cleaned.error) throw cleaned.error;
 
     revalidatePath("/news");
