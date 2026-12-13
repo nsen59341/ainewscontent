@@ -25,7 +25,7 @@ export function LoginForm() {
     });
 
     if (error) {
-      setMessage("Wrong email or password. Please try again.");
+      setMessage(error.message);
       setBusy(false);
       return;
     }
